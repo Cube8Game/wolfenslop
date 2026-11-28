@@ -1,4 +1,4 @@
-use bevy::{asset::embedded_asset, core_pipeline::fullscreen_material::FullscreenMaterialPlugin, prelude::*};
+use bevy::{core_pipeline::fullscreen_material::FullscreenMaterialPlugin, prelude::*};
 use raycaster::basic_tiles::FullTile;
 
 use crate::{renderer::{RayCastCamera, RayCastShader}, tile_grid::SimpleTileGrid};
