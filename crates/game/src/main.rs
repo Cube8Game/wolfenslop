@@ -1,5 +1,5 @@
 use bevy::{input::mouse::AccumulatedMouseMotion, prelude::*, window::{CursorGrabMode, CursorOptions, PrimaryWindow}};
-use engine::{RayCastCamera, RayCasterPlugin};
+use engine::renderer::{RayCastCamera, RayCasterPlugin};
 
 fn main() {
     App::new()
