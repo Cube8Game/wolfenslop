@@ -7,7 +7,7 @@ pub struct RayCasterPlugin;
 
 impl Plugin for RayCasterPlugin {
     fn build(&self, app: &mut App) {
-        embedded_asset!(app, "../assets/shaders/raycaster.wesl");
+        super::super::register_shader(app);
 
         app
             .add_plugins((
