@@ -43,7 +43,7 @@ fn move_and_slide_axis(y_axis: bool, position: &mut Vec2, velocity: &f32, level:
         256 // TODO: Lower max_tiles as it is likely excessive
     );
     let delta_max = if y_axis {ray_hit.position.1} else {ray_hit.position.0} - value;
-    let delta = if velocity.abs() > delta_max.abs() {delta_max} else {*velocity};
+    let delta = if velocity.abs() > (delta_max.abs() - 0.01) {(delta_max.abs() - 0.01) * delta_max.signum()} else {*velocity};
 
     if y_axis {
         position.y += delta;
