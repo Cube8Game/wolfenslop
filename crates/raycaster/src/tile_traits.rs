@@ -9,7 +9,7 @@ impl<T: TileDefaultEmpty + SimpleTile + Send + Sync + 'static> Tile for T {
         if let Some(ray) = self.cast_ray_or_empty(incoming_ray) {
             return Ok(ray);
         }
-        let fallback = EmptyTile::from_position(self.get_position());
+        let fallback = EmptyTile::new(self.get_position(), 0.0, 1.0);
         fallback.cast_ray(incoming_ray)
     }
 }

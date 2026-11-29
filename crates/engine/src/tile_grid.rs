@@ -13,29 +13,29 @@ impl SimpleTileGrid {
         for x in 0..size.0 {
             for y in 0..size.1 {
                 let position = (x as f32, y as f32);
-                result.tiles.insert((x, y), Box::new(EmptyTile::from_position(position)));
+                result.tiles.insert((x, y), Box::new(EmptyTile::new(position, 0.0, 1.0)));
             }
         };
         result
     }
 
-    pub fn bordered(size: (i32, i32)) -> Self {
+    pub fn bordered(size: (i32, i32), texture: f32, texture_count: f32) -> Self {
         let mut result = Self::empty(size);
 
         // Bottom wall
         for x in 0..size.0 {
-            result.set_tile::<FullTile>((x, 0));
-            result.set_tile::<FullTile>((x, size.0 - 1));
-            result.set_tile::<FullTile>((x, 0));
-            result.set_tile::<FullTile>((x, size.0 - 1));
+            result.set_tile::<FullTile>((x, 0), texture, texture_count);
+            result.set_tile::<FullTile>((x, size.0 - 1), texture, texture_count);
+            result.set_tile::<FullTile>((x, 0), texture, texture_count);
+            result.set_tile::<FullTile>((x, size.0 - 1), texture, texture_count);
         }
 
         // Left wall
         for y in 0..size.1 {
-            result.set_tile::<FullTile>((0, y));
-            result.set_tile::<FullTile>((size.1 - 1, y));
-            result.set_tile::<FullTile>((0, y));
-            result.set_tile::<FullTile>((size.1 - 1, y));
+            result.set_tile::<FullTile>((0, y), texture, texture_count);
+            result.set_tile::<FullTile>((size.1 - 1, y), texture, texture_count);
+            result.set_tile::<FullTile>((0, y), texture, texture_count);
+            result.set_tile::<FullTile>((size.1 - 1, y), texture, texture_count);
         }
 
         result
@@ -43,8 +43,8 @@ impl SimpleTileGrid {
 }
 
 impl SimpleTileGrid {
-    pub fn set_tile<T: Tile + SimpleTileConstructor>(&mut self, coordinates: (i32, i32)) {
-        self.tiles.insert(coordinates, Box::new(T::from_position((coordinates.0 as f32, coordinates.1 as f32))));
+    pub fn set_tile<T: Tile + SimpleTileConstructor>(&mut self, coordinates: (i32, i32), texture: f32, texture_count: f32) {
+        self.tiles.insert(coordinates, Box::new(T::new((coordinates.0 as f32, coordinates.1 as f32), texture, texture_count)));
     }
 }
 

@@ -10,5 +10,5 @@ pub trait SimpleTile {
 }
 
 pub trait SimpleTileConstructor {
-    fn from_position(position: (f32, f32)) -> Self;
+    fn new(position: (f32, f32), texture: f32, texture_count: f32) -> Self;
 }

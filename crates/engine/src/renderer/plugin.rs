@@ -32,8 +32,8 @@ fn ray_cast_setup(
 fn world_setup(
     mut commands: Commands
 ) {
-    let mut grid = SimpleTileGrid::bordered((15, 15));
-    grid.set_tile::<FullTile>((7, 7));
+    let mut grid = SimpleTileGrid::bordered((15, 15), 0.0, 2.0);
+    grid.set_tile::<FullTile>((7, 7), 1.0, 2.0);
     commands.spawn(grid);
 }
 

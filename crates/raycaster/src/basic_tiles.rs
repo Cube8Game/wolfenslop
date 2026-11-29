@@ -1,7 +1,7 @@
 use crate::{error::{Error, Result}, helpers::point_in_aabb, ray::{Ray, RayCollisionResult, RayHit}, tile::{SimpleTile, SimpleTileConstructor, Tile}};
 
 pub struct EmptyTile {
-    position: (f32, f32)
+    position: (f32, f32), 
 }
 
 impl Tile for EmptyTile {
@@ -45,14 +45,16 @@ impl SimpleTile for EmptyTile {
 }
 
 impl SimpleTileConstructor for EmptyTile {
-    fn from_position(position: (f32, f32)) -> Self {
+    fn new(position: (f32, f32), _texture: f32, _texture_count: f32) -> Self {
         Self { position }
     }
 }
 
 
 pub struct FullTile {
-    position: (f32, f32)
+    position: (f32, f32),
+    texture: f32, 
+    texture_count: f32,
 }
 
 impl Tile for FullTile {
@@ -68,7 +70,7 @@ impl Tile for FullTile {
         } else {
             (local_position.0 + local_position.1) % 1.0
         };
-        Ok(RayCollisionResult::Hit(RayHit::new((position.0, position.1), texture)))
+        Ok(RayCollisionResult::Hit(RayHit::new((position.0, position.1), (texture + self.texture) / self.texture_count)))
     }
 }
 
@@ -79,7 +81,7 @@ impl SimpleTile for FullTile {
 }
 
 impl SimpleTileConstructor for FullTile {
-    fn from_position(position: (f32, f32)) -> Self {
-        Self { position }
+    fn new(position: (f32, f32), texture: f32, texture_count: f32) -> Self {
+        Self { position, texture, texture_count }
     }
 }
