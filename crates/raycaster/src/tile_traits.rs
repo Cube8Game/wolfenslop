@@ -1,15 +1,16 @@
-use crate::{basic_tiles::EmptyTile, error::Result, ray::{Ray, RayCollisionResult}, tile::{SimpleTile, SimpleTileConstructor, Tile}};
+use crate::{error::Result, ray::{Ray, RayCollisionResult}, tile::{SimpleTile, SimpleTileConstructor, Tile}};
 
-pub trait TileDefaultEmpty {
-    fn cast_ray_or_empty(&self, incoming_ray: Ray) -> Option<RayCollisionResult>;
+pub trait TileDefaultFallback {
+    type DefaultTile: SimpleTileConstructor + Tile;
+    fn cast_ray_or_fallback(&self, incoming_ray: Ray) -> Option<RayCollisionResult>;
 }
 
-impl<T: TileDefaultEmpty + SimpleTile + Send + Sync + 'static> Tile for T {
+impl<T: TileDefaultFallback + SimpleTile + Send + Sync + 'static> Tile for T {
     fn cast_ray(&self, incoming_ray: Ray) -> Result<RayCollisionResult> {
-        if let Some(ray) = self.cast_ray_or_empty(incoming_ray) {
+        if let Some(ray) = self.cast_ray_or_fallback(incoming_ray) {
             return Ok(ray);
         }
-        let fallback = EmptyTile::new(self.get_position(), 0.0, 1.0);
+        let fallback = T::DefaultTile::new(self.get_position(), 0.0, 1.0);
         fallback.cast_ray(incoming_ray)
     }
 }
