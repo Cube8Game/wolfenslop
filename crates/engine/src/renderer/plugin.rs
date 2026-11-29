@@ -1,5 +1,5 @@
 use bevy::{core_pipeline::fullscreen_material::FullscreenMaterialPlugin, prelude::*};
-use raycaster::basic_tiles::FullTile;
+use raycaster::basic_tiles::CircleTile;
 
 use crate::{renderer::{RayCastCamera, RayCastShader}, tile_grid::SimpleTileGrid};
 
@@ -33,7 +33,7 @@ fn world_setup(
     mut commands: Commands
 ) {
     let mut grid = SimpleTileGrid::bordered((15, 15), 0.0, 2.0);
-    grid.set_tile::<FullTile>((7, 7), 1.0, 2.0);
+    grid.set_tile::<CircleTile>((7, 7), 1.0, 2.0);
     commands.spawn(grid);
 }
 
